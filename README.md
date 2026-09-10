@@ -53,6 +53,4 @@ http://127.0.0.1:5500
 
 The Register and Login pages already send requests to the FastAPI API.
 
-## Important
 
-The authentication code is intentionally a starter/demo implementation. Before production, use a modern password hashing library, JWT or secure server-side sessions, HTTPS, environment variables, database migrations, and restricted CORS origins.
