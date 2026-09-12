@@ -1,0 +1,906 @@
+```html
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Book Details | BookNest</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f7faf7;
+            color: #183b2b;
+            min-height: 100vh;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            width: 100%;
+            background: white;
+            border-bottom: 1px solid #e4ece6;
+            padding: 18px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+
+        .logo {
+            text-decoration: none;
+            color: #14532d;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+
+        .back-button {
+            text-decoration: none;
+            color: #315342;
+            background: #edf5ef;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+
+        .back-button:hover {
+            background: #14532d;
+            color: white;
+        }
+
+
+        /* =========================
+           MAIN BOOK AREA
+        ========================= */
+
+        .book-page {
+            width: min(1100px, 90%);
+            margin: 70px auto;
+        }
+
+
+        .book-container {
+            background: white;
+            border: 1px solid #e2ebe4;
+            border-radius: 30px;
+            padding: 45px;
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 55px;
+            box-shadow: 0 18px 50px rgba(20, 83, 45, 0.07);
+        }
+
+
+        /* =========================
+           BOOK COVER
+        ========================= */
+
+        .cover-wrapper {
+            width: 100%;
+        }
+
+
+        .book-cover {
+            width: 100%;
+            height: 470px;
+            object-fit: cover;
+            display: block;
+            border-radius: 18px;
+            background: #eaf3ec;
+            box-shadow: 0 15px 35px rgba(20, 83, 45, 0.12);
+        }
+
+
+        .cover-placeholder {
+            width: 100%;
+            height: 470px;
+            border-radius: 18px;
+            background: #eaf3ec;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 75px;
+            box-shadow: 0 15px 35px rgba(20, 83, 45, 0.08);
+        }
+
+
+        /* =========================
+           BOOK INFORMATION
+        ========================= */
+
+        .book-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+
+        .book-category {
+            display: inline-block;
+            width: fit-content;
+            background: #edf5ef;
+            color: #287044;
+            padding: 7px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+
+        .book-title {
+            font-size: clamp(34px, 5vw, 52px);
+            line-height: 1.05;
+            letter-spacing: -1.8px;
+            margin-bottom: 13px;
+            color: #183b2b;
+        }
+
+
+        .book-author {
+            font-size: 17px;
+            color: #60766a;
+            margin-bottom: 20px;
+        }
+
+
+        .book-year {
+            color: #829188;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+
+        .description-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #315342;
+        }
+
+
+        .book-description {
+            color: #687a70;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+
+        /* =========================
+           READING ACTIVITY
+        ========================= */
+
+        .reading-actions {
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+
+        .reading-button {
+            border: none;
+            background: #2f8f68;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+
+        .reading-button:hover {
+            background: #247653;
+        }
+
+
+        .reading-button:disabled {
+            opacity: 0.7;
+            cursor: default;
+        }
+
+
+        /* =========================
+           READ BOOK BUTTON
+        ========================= */
+
+        .read-book-button {
+            border: none;
+            background: #edf5ef;
+            color: #287044;
+            padding: 13px 22px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+
+        .read-book-button:hover {
+            background: #2f8f68;
+            color: white;
+        }
+
+
+        .reading-status {
+            width: 100%;
+            margin-top: 12px;
+            color: #2f8f68;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+
+        /* =========================
+           LOADING / ERROR
+        ========================= */
+
+        .state {
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+
+        .state h2 {
+            margin-bottom: 10px;
+            color: #315342;
+        }
+
+
+        .state p {
+            color: #718478;
+            line-height: 1.6;
+        }
+
+
+        .state a {
+            display: inline-block;
+            margin-top: 22px;
+            text-decoration: none;
+            background: #14532d;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 999px;
+            font-weight: 700;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 800px) {
+
+            .book-page {
+                margin: 40px auto;
+            }
+
+
+            .book-container {
+                grid-template-columns: 1fr;
+                gap: 35px;
+                padding: 30px;
+            }
+
+
+            .cover-wrapper {
+                max-width: 330px;
+                margin: 0 auto;
+            }
+
+
+            .book-cover,
+            .cover-placeholder {
+                height: 430px;
+            }
+
+
+            .book-info {
+                text-align: center;
+                align-items: center;
+            }
+
+
+            .book-description {
+                max-width: 100%;
+            }
+
+
+            .reading-actions {
+                justify-content: center;
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .navbar {
+                padding: 15px 5%;
+            }
+
+
+            .logo {
+                font-size: 21px;
+            }
+
+
+            .back-button {
+                padding: 9px 13px;
+                font-size: 12px;
+            }
+
+
+            .book-container {
+                padding: 22px;
+                border-radius: 22px;
+            }
+
+
+            .cover-wrapper {
+                max-width: 100%;
+            }
+
+
+            .book-cover,
+            .cover-placeholder {
+                height: 400px;
+            }
+
+
+            .book-title {
+                font-size: 34px;
+            }
+
+
+            .reading-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+
+            .reading-button,
+            .read-book-button {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVIGATION
+    ========================= -->
+
+    <nav class="navbar">
+
+        <a
+            href="/"
+            class="logo"
+        >
+            BookNest
+        </a>
+
+
+        <a
+            href="/library.html"
+            class="back-button"
+        >
+            ← Back to Library
+        </a>
+
+    </nav>
+
+
+    <!-- =========================
+         BOOK CONTENT
+    ========================= -->
+
+    <main class="book-page">
+
+        <div
+            id="bookContent"
+            class="state"
+        >
+
+            <h2>
+                Loading book...
+            </h2>
+
+            <p>
+                Please wait while we retrieve the book details.
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+
+        /* =========================
+           GET BOOK ID
+        ========================= */
+
+        const urlParams =
+            new URLSearchParams(
+                window.location.search
+            );
+
+
+        const bookId =
+            urlParams.get("id");
+
+
+        /* =========================
+           LOAD BOOK
+        ========================= */
+
+        async function loadBook() {
+
+            const bookContent =
+                document.getElementById(
+                    "bookContent"
+                );
+
+
+            if (!bookId) {
+
+                showError(
+                    "No book selected",
+                    "Please return to the library and choose a book."
+                );
+
+                return;
+            }
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        `/api/books/${bookId}`
+                    );
+
+
+                if (!response.ok) {
+
+                    if (
+                        response.status === 404
+                    ) {
+
+                        throw new Error(
+                            "Book not found"
+                        );
+
+                    }
+
+
+                    throw new Error(
+                        "Unable to load book"
+                    );
+
+                }
+
+
+                const book =
+                    await response.json();
+
+
+                displayBook(book);
+
+
+            } catch (error) {
+
+                console.error(error);
+
+
+                showError(
+                    "Book unavailable",
+                    error.message
+                );
+
+            }
+
+        }
+
+
+        /* =========================
+           DISPLAY BOOK
+        ========================= */
+
+        function displayBook(book) {
+
+            const bookContent =
+                document.getElementById(
+                    "bookContent"
+                );
+
+
+            let coverHTML;
+
+
+            if (book.cover_image) {
+
+                coverHTML = `
+                    <img
+                        src="${escapeHtml(
+                            book.cover_image
+                        )}"
+                        alt="${escapeHtml(
+                            book.title
+                        )}"
+                        class="book-cover"
+                    >
+                `;
+
+            } else {
+
+                coverHTML = `
+                    <div
+                        class="cover-placeholder"
+                        aria-label="No cover available"
+                    >
+                        📖
+                    </div>
+                `;
+
+            }
+
+
+            const yearHTML =
+                book.published_year
+                    ? `
+                        <div class="book-year">
+                            Published ${escapeHtml(
+                                String(
+                                    book.published_year
+                                )
+                            )}
+                        </div>
+                    `
+                    : "";
+
+
+            const readBookHTML =
+                book.book_file
+                    ? `
+                        <button
+                            type="button"
+                            class="read-book-button"
+                            onclick="readBook()"
+                        >
+                            Read Book
+                        </button>
+                    `
+                    : "";
+
+
+            bookContent.className =
+                "book-container";
+
+
+            bookContent.innerHTML = `
+
+                <div class="cover-wrapper">
+
+                    ${coverHTML}
+
+                </div>
+
+
+                <div class="book-info">
+
+                    <span class="book-category">
+                        ${escapeHtml(
+                            book.category
+                        )}
+                    </span>
+
+
+                    <h1 class="book-title">
+                        ${escapeHtml(
+                            book.title
+                        )}
+                    </h1>
+
+
+                    <p class="book-author">
+                        By ${escapeHtml(
+                            book.author
+                        )}
+                    </p>
+
+
+                    ${yearHTML}
+
+
+                    <h2 class="description-title">
+                        About this book
+                    </h2>
+
+
+                    <p class="book-description">
+                        ${escapeHtml(
+                            book.description
+                        )}
+                    </p>
+
+
+                    <div class="reading-actions">
+
+                        <button
+                            type="button"
+                            class="reading-button"
+                            id="startReadingButton"
+                            onclick="startReading()"
+                        >
+                            Start Reading
+                        </button>
+
+
+                        ${readBookHTML}
+
+
+                        <div
+                            id="readingStatus"
+                            class="reading-status"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+
+
+        /* =========================
+           READ BOOK
+        ========================= */
+
+        function readBook() {
+
+            fetch(
+                `/api/books/${bookId}`
+            )
+                .then(response => {
+
+                    if (!response.ok) {
+                        throw new Error(
+                            "Unable to open this book."
+                        );
+                    }
+
+                    return response.json();
+
+                })
+                .then(book => {
+
+                    if (!book.book_file) {
+                        throw new Error(
+                            "This book does not have a PDF available."
+                        );
+                    }
+
+                    window.open(
+                        book.book_file,
+                        "_blank"
+                    );
+
+                })
+                .catch(error => {
+
+                    console.error(error);
+
+                    alert(
+                        error.message
+                    );
+
+                });
+
+        }
+
+
+        /* =========================
+           START READING
+        ========================= */
+
+        async function startReading() {
+
+            const token =
+                localStorage.getItem("access_token") ||
+                sessionStorage.getItem("access_token");
+
+
+            if (!token) {
+
+                window.location.href =
+                    "/register.html";
+
+                return;
+            }
+
+
+            const button =
+                document.getElementById(
+                    "startReadingButton"
+                );
+
+
+            const status =
+                document.getElementById(
+                    "readingStatus"
+                );
+
+
+            button.disabled = true;
+
+            button.textContent =
+                "Starting...";
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        `/api/books/${bookId}/reading`,
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Authorization":
+                                    `Bearer ${token}`
+                            }
+                        }
+                    );
+
+
+                if (!response.ok) {
+
+                    const error =
+                        await response.json();
+
+
+                    throw new Error(
+                        error.detail ||
+                        "Unable to start reading."
+                    );
+
+                }
+
+
+                await response.json();
+
+
+                button.textContent =
+                    "Reading ✓";
+
+
+                status.textContent =
+                    "This book has been added to your reading activity.";
+
+
+            } catch (error) {
+
+                console.error(error);
+
+
+                button.disabled = false;
+
+                button.textContent =
+                    "Start Reading";
+
+
+                status.textContent =
+                    error.message;
+
+            }
+
+        }
+
+
+        /* =========================
+           ERROR MESSAGE
+        ========================= */
+
+        function showError(
+            title,
+            message
+        ) {
+
+            const bookContent =
+                document.getElementById(
+                    "bookContent"
+                );
+
+
+            bookContent.className =
+                "state";
+
+
+            bookContent.innerHTML = `
+
+                <h2>
+                    ${escapeHtml(title)}
+                </h2>
+
+                <p>
+                    ${escapeHtml(message)}
+                </p>
+
+
+                <a href="/library.html">
+                    Return to Library
+                </a>
+
+            `;
+
+        }
+
+
+        /* =========================
+           HTML SECURITY
+        ========================= */
+
+        function escapeHtml(value) {
+
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+
+        }
+
+
+        /* =========================
+           START
+        ========================= */
+
+        loadBook();
+
+
+    </script>
+
+</body>
+
+</html>
+```

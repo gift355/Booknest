@@ -1,0 +1,2892 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>BookNest — Your World of Books</title>
+
+
+    <!-- =========================
+         GOOGLE FONTS
+    ========================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        /* =========================
+           GLOBAL
+        ========================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+
+            background: #ffffff;
+
+            color: #17352b;
+
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+
+            color: inherit;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+
+        /* =========================
+           COLORS
+        ========================== */
+
+        :root {
+
+            --green: #2f8f68;
+
+            --green-dark: #17352b;
+
+            --green-light: #e9f6ef;
+
+            --green-soft: #f4faf7;
+
+            --text: #17352b;
+
+            --muted: #71817a;
+
+            --white: #ffffff;
+
+            --border: #e5eee9;
+
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================== */
+
+        .navbar {
+
+            width: 100%;
+
+            position: relative;
+
+            z-index: 100;
+
+            background:
+                rgba(255, 255, 255, 0.96);
+
+            border-bottom:
+                1px solid #edf2ef;
+        }
+
+        .nav-container {
+
+            max-width: 1200px;
+
+            margin: 0 auto;
+
+            padding: 20px 32px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 30px;
+        }
+
+
+        /* =========================
+           LOGO
+        ========================== */
+
+        .logo {
+
+            width: 150px;
+
+            height: 50;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            overflow: hidden;
+
+            border-radius: 18px;
+        }
+
+        .logo-icon img {
+
+            width: 100px;
+
+            height: 100px;
+
+            object-fit: contain;
+
+            display: block;
+
+            border-radius: 18px;
+
+            
+
+        }
+
+
+        /* =========================
+           NAVIGATION
+        ========================== */
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 34px;
+
+            color: #62746c;
+
+            font-size: 14px;
+
+            font-weight: 500;
+        }
+
+        .nav-links a {
+
+            transition:
+                color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+
+            color: var(--green);
+        }
+
+
+        /* =========================
+           BUTTONS
+        ========================== */
+
+        .nav-auth {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            flex-shrink: 0;
+        }
+
+        .btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            min-height: 44px;
+
+            padding: 0 20px;
+
+            border-radius: 999px;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            border: 1px solid transparent;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .btn:hover {
+
+            transform:
+                translateY(-1px);
+        }
+
+        .btn-outline {
+
+            color: var(--green-dark);
+
+            background: white;
+
+            border-color: #dce9e3;
+        }
+
+        .btn-outline:hover {
+
+            border-color: #bcd8ca;
+
+            box-shadow:
+                0 7px 18px
+                rgba(23, 53, 43, 0.06);
+        }
+
+        .btn-primary {
+
+            color: white;
+
+            background: var(--green);
+
+            box-shadow:
+                0 8px 20px
+                rgba(47, 143, 104, 0.18);
+        }
+
+        .btn-primary:hover {
+
+            background: #287c5a;
+
+            box-shadow:
+                0 10px 24px
+                rgba(47, 143, 104, 0.24);
+        }
+
+
+        /* =========================
+           HERO
+        ========================== */
+
+        .hero {
+
+            max-width: 1200px;
+
+            margin: 0 auto;
+
+            padding:
+                70px
+                32px
+                85px;
+
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 0.95fr)
+                minmax(0, 1.05fr);
+
+            align-items: center;
+
+            gap: 40px;
+
+            min-height: 650px;
+        }
+
+
+        /* =========================
+           HERO CONTENT
+        ========================== */
+
+        .hero-content {
+
+            max-width: 590px;
+
+            position: relative;
+
+            z-index: 5;
+        }
+
+
+        /* =========================
+           HERO BADGE
+        ========================== */
+
+        .hero-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding:
+                8px
+                14px;
+
+            background:
+                var(--green-light);
+
+            color: var(--green);
+
+            border-radius: 999px;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            margin-bottom: 24px;
+        }
+
+        .hero-badge-dot {
+
+            width: 7px;
+
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: var(--green);
+        }
+
+
+        /* =========================
+           HERO TITLE
+        ========================== */
+
+        .hero h1 {
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            font-size:
+                clamp(48px, 6vw, 76px);
+
+            line-height: 1.04;
+
+            letter-spacing:
+                -2.5px;
+
+            color:
+                var(--green-dark);
+
+            margin-bottom: 24px;
+        }
+
+        .hero h1 span {
+
+            color:
+                var(--green);
+        }
+
+
+        /* =========================
+           HERO DESCRIPTION
+        ========================== */
+
+        .hero-description {
+
+            max-width: 530px;
+
+            color: var(--muted);
+
+            font-size: 17px;
+
+            line-height: 1.8;
+
+            margin-bottom: 34px;
+        }
+
+
+        /* =========================
+           HERO BUTTONS
+        ========================== */
+
+        .hero-buttons {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            margin-bottom: 38px;
+        }
+
+        .hero-buttons .btn {
+
+            min-height: 50px;
+
+            padding:
+                0
+                25px;
+        }
+
+
+        /* =========================
+           TRUST
+        ========================== */
+
+        .trust {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+        }
+
+        .avatars {
+
+            display: flex;
+        }
+
+        .avatar {
+
+            width: 34px;
+
+            height: 34px;
+
+            border-radius: 50%;
+
+            background:
+                var(--green-light);
+
+            border:
+                2px solid white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin-left: -7px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            color:
+                var(--green-dark);
+        }
+
+        .avatar:first-child {
+
+            margin-left: 0;
+        }
+
+        .trust-text {
+
+            font-size: 13px;
+
+            color: var(--muted);
+        }
+
+        .trust-text strong {
+
+            color:
+                var(--green-dark);
+        }
+
+
+        /* =========================
+           HERO IMAGE
+        ========================== */
+
+        .hero-visual {
+
+            position: relative;
+
+            width: 100%;
+
+            min-height: 570px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            overflow: visible;
+        }
+
+        .hero-image {
+
+            width: 100%;
+
+            max-width: 650px;
+
+            height: 570px;
+
+            object-fit: contain;
+
+            object-position: center;
+
+            display: block;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        /* =========================
+           HERO FLOATING CARDS
+        ========================== */
+
+        .floating-card {
+
+            position: absolute;
+
+            z-index: 5;
+
+            background:
+                rgba(255, 255, 255, 0.97);
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 16px;
+
+            padding:
+                14px
+                17px;
+
+            box-shadow:
+                0 18px 45px
+                rgba(23, 53, 43, 0.10);
+
+            backdrop-filter: blur(8px);
+        }
+
+        .floating-card-top {
+
+            top: 65px;
+
+            right: 0;
+        }
+
+        .floating-card-bottom {
+
+            bottom: 45px;
+
+            left: 10px;
+        }
+
+        .floating-label {
+
+            font-size: 10px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+
+            color: #91a098;
+
+            margin-bottom: 5px;
+        }
+
+        .floating-value {
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            color:
+                var(--green-dark);
+        }
+
+
+        /* =========================
+           FEATURES SECTION
+        ========================== */
+
+        .section {
+
+            background:
+                var(--green-dark);
+
+            padding:
+                90px
+                32px;
+        }
+
+        .section-inner {
+
+            max-width: 1200px;
+
+            margin: 0 auto;
+        }
+
+
+        /* =========================
+           FEATURE SHOWCASE
+        ========================== */
+
+        .feature-showcase {
+
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 0.95fr)
+                minmax(0, 1.05fr);
+
+            align-items: center;
+
+            gap: 70px;
+        }
+
+
+        /* =========================
+           FEATURE IMAGE
+        ========================== */
+
+        .feature-image-wrapper {
+
+            position: relative;
+
+            min-height: 570px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+        .feature-image {
+
+            width: 100%;
+
+            height: 570px;
+
+            object-fit: cover;
+
+            border-radius: 30px;
+
+            display: block;
+
+            box-shadow:
+                0 25px 60px
+                rgba(23, 53, 43, 0.10);
+        }
+
+
+        /* =========================
+           FEATURE CONTENT
+        ========================== */
+
+        .feature-content {
+
+            position: relative;
+
+            min-height: 500px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+        }
+
+        .section-heading {
+
+            max-width: 650px;
+
+            margin: 0 auto 45px;
+        }
+
+        .feature-content .section-heading {
+
+            text-align: left;
+
+            margin:
+                0 0 35px;
+
+            max-width: 550px;
+        }
+
+        .section-heading h2 {
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            color:
+                white;
+
+            font-size:
+                clamp(36px, 4vw, 52px);
+
+            line-height: 1.15;
+
+            margin-bottom: 15px;
+        }
+
+        .section-heading p {
+
+            color:
+                #d7e8df;
+
+            font-size: 15px;
+
+            line-height: 1.75;
+        }
+
+
+        /* =========================
+           FEATURE WIDGETS
+        ========================== */
+
+        .feature-widget {
+
+            width:
+                min(100%, 430px);
+
+            background:
+                #e4ff63;
+
+            border:
+                1px solid #d2ee4d;
+
+            border-radius: 18px;
+
+            padding:
+                19px
+                21px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 16px;
+
+            box-shadow:
+                0 18px 45px
+                rgba(0, 0, 0, 0.16);
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+
+            position: relative;
+
+            z-index: 3;
+        }
+
+        .feature-widget:hover {
+
+            transform:
+                translateX(6px)
+                translateY(-3px);
+
+            box-shadow:
+                0 24px 50px
+                rgba(23, 53, 43, 0.13);
+        }
+
+
+        /* =========================
+           FEATURE ICON
+        ========================== */
+
+        .feature-widget-icon {
+
+            width: 48px;
+
+            height: 48px;
+
+            min-width: 48px;
+
+            border-radius: 15px;
+
+            background:
+                rgba(255, 255, 255, 0.78);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 20px;
+        }
+
+
+        /* =========================
+           FEATURE TEXT
+        ========================== */
+
+        .feature-widget h3 {
+
+            color:
+                var(--green-dark);
+
+            font-size: 16px;
+
+            margin-bottom: 3px;
+        }
+
+        .feature-widget p {
+
+            color:
+                var(--green-dark);
+
+            font-size: 13px;
+
+            line-height: 1.55;
+
+            margin: 0;
+        }
+
+
+        /* =========================
+           WIDGET POSITIONS
+        ========================== */
+
+        .feature-widget:nth-child(2) {
+
+            margin-left: 35px;
+
+            margin-top: 14px;
+        }
+
+        .feature-widget:nth-child(3) {
+
+            margin-left: 75px;
+
+            margin-top: 14px;
+        }
+
+
+        /* =========================
+           CATEGORIES
+        ========================== */
+
+        .categories-section {
+
+            background:
+                var(--green);
+
+            padding:
+                90px
+                32px;
+
+            overflow: hidden;
+        }
+
+        .categories-section .section-heading {
+
+            text-align: center;
+
+            max-width: 680px;
+        }
+
+        .categories-section .section-heading h2 {
+
+            color: white;
+        }
+
+        .categories-section .section-heading p {
+
+            color: #d7e8df;
+        }
+
+        .categories-carousel {
+
+            position: relative;
+
+            margin-top: 45px;
+        }
+
+        .categories-viewport {
+
+            overflow: hidden;
+
+            padding: 8px 4px 20px;
+        }
+
+        .categories-grid {
+
+            display: flex;
+
+            gap: 24px;
+
+            transition: transform 0.55s ease;
+
+            will-change: transform;
+        }
+
+        .category-card {
+
+            flex: 0 0 calc((100% - 48px) / 3);
+
+            min-height: 255px;
+
+            border-radius: 24px;
+
+            padding: 30px;
+
+            background:
+                #e4ff63;
+
+            border:
+                1px solid #d2ee4d;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: flex-end;
+
+            box-shadow:
+                0 18px 45px
+                rgba(7, 48, 35, 0.18);
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .category-card:hover {
+
+            transform:
+                translateY(-6px);
+
+            box-shadow:
+                0 24px 50px
+                rgba(7, 48, 35, 0.24);
+        }
+
+        .category-icon {
+
+            width: 56px;
+
+            height: 56px;
+
+            border-radius: 17px;
+
+            background:
+                rgba(255, 255, 255, 0.78);
+
+            color:
+                var(--green-dark);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 22px;
+
+            margin-bottom: auto;
+        }
+
+        .category-card h3 {
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            font-size: 27px;
+
+            color:
+                var(--green-dark);
+
+            margin-bottom: 8px;
+        }
+
+        .category-card p {
+
+            font-size: 13px;
+
+            color:
+                var(--green-dark);
+
+            line-height: 1.65;
+        }
+
+        .carousel-controls {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 12px;
+
+            margin-top: 8px;
+        }
+
+        .carousel-button {
+
+            width: 46px;
+
+            height: 46px;
+
+            border: 1px solid rgba(255, 255, 255, 0.28);
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.12);
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 20px;
+
+            cursor: pointer;
+
+            transition: all 0.25s ease;
+        }
+
+        .carousel-button:hover {
+
+            background: #e4ff63;
+
+            color: var(--green-dark);
+
+            transform: translateY(-2px);
+        }
+
+        .carousel-dots {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 7px;
+
+            margin-top: 18px;
+        }
+
+        .carousel-dot {
+
+            width: 7px;
+
+            height: 7px;
+
+            border: 0;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.35);
+
+            cursor: pointer;
+
+            transition: all 0.25s ease;
+        }
+
+        .carousel-dot.active {
+
+            width: 24px;
+
+            border-radius: 10px;
+
+            background: #e4ff63;
+        }
+
+
+        /* =========================
+           HOW IT WORKS
+        ========================== */
+
+        .how-section {
+
+            background:
+                var(--green-soft);
+
+            padding:
+                90px
+                32px;
+        }
+
+        .how-section .section-heading h2 {
+            color: var(--green-dark);
+        }
+
+        .how-section .section-heading p {
+           color: var(--muted);
+        }
+
+        .steps {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .step {
+
+            background: white;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 20px;
+
+            padding: 30px;
+        }
+
+        .step-number {
+
+            width: 48px;
+
+            height: 48px;
+
+            border-radius: 14px;
+
+            background:
+                var(--green-dark);
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            margin-bottom: 24px;
+        }
+
+        .step h3 {
+
+            color:
+                var(--green-dark);
+
+            font-size: 18px;
+
+            margin-bottom: 10px;
+        }
+
+        .step p {
+
+            color:
+                var(--muted);
+
+            font-size: 14px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           CTA
+        ========================== */
+
+        .cta-section {
+
+            padding:
+                90px
+                32px;
+        }
+
+        .cta {
+
+            max-width: 1100px;
+
+            margin: 0 auto;
+
+            background:
+                var(--green-dark);
+
+            border-radius: 28px;
+
+            padding:
+                65px
+                50px;
+
+            text-align: center;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .cta::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 260px;
+
+            height: 260px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255, 255, 255, 0.04);
+
+            top: -120px;
+
+            right: -70px;
+        }
+
+        .cta h2 {
+
+            position: relative;
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            color: white;
+
+            font-size:
+                clamp(34px, 4vw, 48px);
+
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+
+            position: relative;
+
+            max-width: 580px;
+
+            margin:
+                0 auto 28px;
+
+            color: #b8cbc2;
+
+            font-size: 15px;
+        }
+
+        .cta .btn-primary {
+
+            position: relative;
+
+            background: white;
+
+            color:
+                var(--green-dark);
+
+            box-shadow: none;
+        }
+
+        .cta .btn-primary:hover {
+
+            background: #f2f8f5;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+
+            border-top:
+                1px solid var(--border);
+
+            padding:
+                28px
+                32px;
+        }
+
+        .footer-inner {
+
+            max-width: 1200px;
+
+            margin: 0 auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+        }
+
+        .footer-logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            color:
+                var(--green-dark);
+        }
+
+        .footer-logo-icon {
+
+            width: 30px;
+
+            height: 30px;
+
+            border-radius: 9px;
+
+            background:
+                var(--green);
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 14px;
+        }
+
+        .copyright {
+
+            color: #91a098;
+
+            font-size: 12px;
+        }
+
+
+        /* =========================
+           TABLET
+        ========================== */
+
+        @media (max-width: 950px) {
+
+            .nav-links {
+
+                display: none;
+            }
+
+
+            .hero {
+
+                grid-template-columns: 1fr;
+
+                padding-top: 60px;
+
+                gap: 20px;
+
+                min-height: auto;
+            }
+
+
+            .hero-content {
+
+                max-width: 700px;
+
+                text-align: center;
+
+                margin: 0 auto;
+            }
+
+
+            .hero-description {
+
+                margin-left: auto;
+
+                margin-right: auto;
+            }
+
+
+            .hero-buttons {
+
+                justify-content: center;
+            }
+
+
+            .trust {
+
+                justify-content: center;
+            }
+
+
+            .hero-visual {
+
+                min-height: 520px;
+            }
+
+
+            .hero-image {
+
+                height: 520px;
+
+                max-width: 620px;
+            }
+
+
+            /* FEATURES */
+
+            .feature-showcase {
+
+                grid-template-columns: 1fr;
+
+                gap: 45px;
+            }
+
+            .feature-image-wrapper {
+
+                min-height: 450px;
+            }
+
+            .feature-image {
+
+                height: 450px;
+
+                max-width: 650px;
+            }
+
+            .feature-content {
+
+                min-height: auto;
+
+                max-width: 650px;
+
+                margin: 0 auto;
+            }
+
+            .feature-content .section-heading {
+
+                text-align: center;
+
+                margin-left: auto;
+
+                margin-right: auto;
+            }
+
+            .feature-widget {
+
+                width: 100%;
+            }
+
+            .feature-widget:nth-child(2),
+            .feature-widget:nth-child(3) {
+
+                margin-left: 0;
+            }
+
+
+            /* CATEGORIES */
+
+            .category-card {
+
+                flex-basis: calc((100% - 24px) / 2);
+            }
+
+
+            /* STEPS */
+
+            .steps {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media (max-width: 600px) {
+
+            .nav-container {
+
+                padding:
+                    15px
+                    18px;
+
+                gap: 10px;
+            }
+
+
+            .logo {
+
+                font-size: 19px;
+            }
+
+
+            .logo-icon {
+
+                width: 38px;
+
+                height: 38px;
+
+                border-radius: 11px;
+            }
+
+
+            .nav-auth {
+
+                gap: 6px;
+            }
+
+
+            .nav-auth .btn {
+
+                min-height: 39px;
+
+                padding:
+                    0
+                    13px;
+
+                font-size: 12px;
+            }
+
+
+            .hero {
+
+                padding:
+                    55px
+                    20px
+                    65px;
+            }
+
+
+            .hero h1 {
+
+                font-size: 47px;
+
+                letter-spacing:
+                    -1.8px;
+            }
+
+
+            .hero-description {
+
+                font-size: 15px;
+            }
+
+
+            .hero-buttons {
+
+                flex-direction: column;
+
+                width: 100%;
+            }
+
+
+            .hero-buttons .btn {
+
+                width: 100%;
+            }
+
+
+            .hero-visual {
+
+                min-height: 430px;
+
+                margin-top: 10px;
+            }
+
+
+            .hero-image {
+
+                width: 100%;
+
+                height: 430px;
+
+                max-width: 520px;
+
+                object-fit: contain;
+            }
+
+
+            .floating-card {
+
+                padding:
+                    11px
+                    13px;
+            }
+
+
+            .floating-card-top {
+
+                top: 20px;
+
+                right: 0;
+            }
+
+
+            .floating-card-bottom {
+
+                bottom: 15px;
+
+                left: 0;
+            }
+
+
+            .floating-value {
+
+                font-size: 12px;
+            }
+
+
+            /* FEATURES */
+
+            .section {
+
+                padding:
+                    65px
+                    20px;
+            }
+
+            .feature-showcase {
+
+                gap: 35px;
+            }
+
+            .feature-image-wrapper {
+
+                min-height: 360px;
+            }
+
+            .feature-image {
+
+                height: 360px;
+
+                border-radius: 22px;
+            }
+
+            .feature-content .section-heading h2 {
+
+                font-size: 36px;
+            }
+
+            .feature-widget {
+
+                padding: 16px;
+
+                gap: 13px;
+
+                border-radius: 16px;
+            }
+
+            .feature-widget-icon {
+
+                width: 43px;
+
+                height: 43px;
+
+                min-width: 43px;
+
+                border-radius: 13px;
+            }
+
+
+            /* CATEGORIES */
+
+            .categories-section {
+
+                padding:
+                    65px
+                    20px;
+            }
+
+            .category-card {
+
+                flex-basis: 100%;
+
+                min-height: 225px;
+
+                padding: 25px;
+            }
+
+            .carousel-button {
+
+                width: 42px;
+
+                height: 42px;
+            }
+
+
+            /* HOW IT WORKS */
+
+            .how-section {
+
+                padding:
+                    65px
+                    20px;
+            }
+
+
+            /* CTA */
+
+            .cta-section {
+
+                padding:
+                    65px
+                    20px;
+            }
+
+
+            .cta {
+
+                padding:
+                    50px
+                    25px;
+
+                border-radius: 22px;
+            }
+
+
+            /* FOOTER */
+
+            footer {
+
+                padding:
+                    25px
+                    20px;
+            }
+
+
+            .footer-inner {
+
+                flex-direction: column;
+
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVIGATION
+    ========================== -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+
+            <!-- LOGO -->
+
+            <a
+                href="/"
+                class="logo"
+            >
+
+                <div class="logo-icon">
+                    <img src="/frontend/images/booknlogo.png" alt="BookNest logo">
+                </div>
+
+                <span>
+                
+                </span>
+
+            </a>
+
+
+            <!-- NAVIGATION LINKS -->
+
+            <nav class="nav-links">
+
+                <a href="#features">
+                    Features
+                </a>
+
+                <a href="#categories">
+                    Categories
+                </a>
+
+                <a href="#how-it-works">
+                    How It Works
+                </a>
+
+            </nav>
+
+
+            <!-- AUTH -->
+
+            <div
+                class="nav-auth"
+                id="navAuth"
+            >
+
+                <a
+                    href="/login.html"
+                    class="btn btn-outline"
+                >
+                    Login
+                </a>
+
+                <a
+                    href="/register.html"
+                    class="btn btn-primary"
+                >
+                    Register
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main>
+
+
+        <!-- =========================
+             HERO
+        ========================== -->
+
+        <section class="hero">
+
+
+            <!-- HERO TEXT -->
+
+            <div class="hero-content">
+
+
+                <div class="hero-badge">
+
+                    <span
+                        class="hero-badge-dot"
+                    ></span>
+
+                    Your personal world of books
+
+                </div>
+
+
+                <h1>
+
+                    Every book has
+                    <span>
+                        a home.
+                    </span>
+
+                </h1>
+
+
+                <p class="hero-description">
+
+                    Discover books you'll love,
+                    organize your reading journey,
+                    and build your personal library
+                    — all in one beautiful place.
+
+                </p>
+
+
+                <div class="hero-buttons">
+
+
+                    <a
+                        href="/library.html"
+                        class="btn btn-primary"
+                    >
+                        Start Reading
+                    </a>
+
+
+                    <a
+                        href="library.html"
+                        class="btn btn-outline"
+                    >
+                        Explore BookNest
+                    </a>
+
+
+                </div>
+
+
+                <!-- TRUST -->
+
+                <div class="trust">
+
+
+                    <div class="avatars">
+
+                        <div class="avatar">
+                            A
+                        </div>
+
+                        <div class="avatar">
+                            M
+                        </div>
+
+                        <div class="avatar">
+                            S
+                        </div>
+
+                        <div class="avatar">
+                            J
+                        </div>
+
+                    </div>
+
+
+                    <div class="trust-text">
+
+                        <strong>
+                            10,000+
+                        </strong>
+
+                        readers discovering new stories
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- HERO IMAGE -->
+
+            <div class="hero-visual">
+
+
+                <img
+                    src="/frontend/images/bgirl.png"
+                    alt="BookNest reader"
+                    class="hero-image"
+                >
+
+
+                <!-- FLOATING CARD -->
+
+                <div
+                    class="floating-card floating-card-top"
+                >
+
+                    <div class="floating-label">
+                        Discover
+                    </div>
+
+                    <div class="floating-value">
+                        Your next great read
+                    </div>
+
+                </div>
+
+
+                <!-- FLOATING CARD -->
+
+                <div
+                    class="floating-card floating-card-bottom"
+                >
+
+                    <div class="floating-label">
+                        Your library
+                    </div>
+
+                    <div class="floating-value">
+                        128 Books
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             FEATURES
+        ========================== -->
+
+        <section
+            class="section"
+            id="features"
+        >
+
+            <div class="section-inner">
+
+
+                <div class="feature-showcase">
+
+
+                    <!-- FEATURE IMAGE -->
+
+                    <div class="feature-image-wrapper">
+
+                        <img
+                            src="/frontend/images/bboy.png"
+                            alt="BookNest reading experience"
+                            class="feature-image"
+                        >
+
+                    </div>
+
+
+
+                    <!-- FEATURE CONTENT -->
+
+                    <div class="feature-content">
+
+
+                        <div class="section-heading">
+
+                            <h2>
+                                Everything you need
+                                to love reading.
+                            </h2>
+
+                            <p>
+                                BookNest makes it simple
+                                to discover, organize,
+                                and enjoy your reading life.
+                            </p>
+
+                        </div>
+
+
+
+                        <!-- DISCOVER -->
+
+                        <div class="feature-widget">
+
+                            <div class="feature-widget-icon">
+                                🔎
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Discover
+                                </h3>
+
+                                <p>
+                                    Find books you'll love
+                                    through curated collections
+                                    and recommendations.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- ORGANIZE -->
+
+                        <div class="feature-widget">
+
+                            <div class="feature-widget-icon">
+                                📚
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Organize
+                                </h3>
+
+                                <p>
+                                    Keep your personal library
+                                    organized and easy to explore.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- READ YOUR WAY -->
+
+                        <div class="feature-widget">
+
+                            <div class="feature-widget-icon">
+                                ✨
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Read Your Way
+                                </h3>
+
+                                <p>
+                                    Build your own reading journey
+                                    and make every book count.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             CATEGORIES
+        ========================== -->
+
+        <section
+            class="categories-section"
+            id="categories"
+        >
+
+            <div class="section-inner">
+
+
+                <div class="section-heading">
+
+                    <h2>
+                        Explore Knowledge &amp; Research
+                    </h2>
+
+                    <p>
+                        Discover serious resources built
+                        for study, research, and professional growth.
+                    </p>
+
+                </div>
+
+
+                <div class="categories-carousel">
+
+                    <div class="categories-viewport">
+
+                        <div class="categories-grid" id="categoriesTrack">
+
+                            <!-- RESEARCH PROJECTS -->
+
+                            <div class="category-card">
+
+                                <div class="category-icon">
+                                    🔬
+                                </div>
+
+                                <div>
+
+                                    <h3>
+                                        Research Projects
+                                    </h3>
+
+                                    <p>
+                                        Research papers, project reports, case studies,
+                                        investigations, and structured project documentation.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- ACADEMIC JOURNALS -->
+
+                            <div class="category-card">
+
+                                <div class="category-icon">
+                                    📚
+                                </div>
+
+                                <div>
+
+                                    <h3>
+                                        Academic Journals
+                                    </h3>
+
+                                    <p>
+                                        Scholarly publications, peer-reviewed articles,
+                                        academic studies, and research findings.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- TECHNICAL & PROFESSIONAL -->
+
+                            <div class="category-card">
+
+                                <div class="category-icon">
+                                    📊
+                                </div>
+
+                                <div>
+
+                                    <h3>
+                                        Technical &amp; Professional
+                                    </h3>
+
+                                    <p>
+                                        Technical papers, industry reports, professional
+                                        publications, manuals, and specialized resources.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="carousel-controls">
+
+                        <button
+                            type="button"
+                            class="carousel-button"
+                            id="categoriesPrev"
+                            aria-label="Previous category"
+                        >
+                            &#8592;
+                        </button>
+
+                        <button
+                            type="button"
+                            class="carousel-button"
+                            id="categoriesNext"
+                            aria-label="Next category"
+                        >
+                            &#8594;
+                        </button>
+
+                    </div>
+
+                    <div
+                        class="carousel-dots"
+                        id="categoriesDots"
+                        aria-label="Category carousel navigation"
+                    ></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             HOW IT WORKS
+        ========================== -->
+
+        <section
+            class="how-section"
+            id="how-it-works"
+        >
+
+            <div class="section-inner">
+
+
+                <div class="section-heading">
+
+                    <h2>
+                        Your reading journey,
+                        made simple.
+                    </h2>
+
+                    <p>
+                        Start building your personal
+                        reading experience in just
+                        a few steps.
+                    </p>
+
+                </div>
+
+
+                <div class="steps">
+
+
+                    <!-- STEP 1 -->
+
+                    <div class="step">
+
+                        <div class="step-number">
+                            01
+                        </div>
+
+                        <h3>
+                            Create your account
+                        </h3>
+
+                        <p>
+                            Join BookNest and create
+                            your personal reading space.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- STEP 2 -->
+
+                    <div class="step">
+
+                        <div class="step-number">
+                            02
+                        </div>
+
+                        <h3>
+                            Discover books
+                        </h3>
+
+                        <p>
+                            Browse books and find
+                            stories that interest you.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- STEP 3 -->
+
+                    <div class="step">
+
+                        <div class="step-number">
+                            03
+                        </div>
+
+                        <h3>
+                            Build your library
+                        </h3>
+
+                        <p>
+                            Save books and create
+                            a reading collection
+                            that is uniquely yours.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             CALL TO ACTION
+        ========================== -->
+
+        <section class="cta-section">
+
+            <div class="cta">
+
+
+                <h2>
+                    Your next favorite
+                    book is waiting.
+                </h2>
+
+
+                <p>
+                    Create your BookNest account
+                    and start building a reading
+                    experience made for you.
+                </p>
+
+
+                <a
+                    href="/register.html"
+                    class="btn btn-primary"
+                >
+                    Create Your Account
+                </a>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <div class="footer-inner">
+
+
+            <div class="footer-logo">
+
+                <div class="footer-logo-icon">
+                    📖
+                </div>
+
+                <span>
+                    BookNest
+                </span>
+
+            </div>
+
+
+            <div class="copyright">
+
+                © 2026 BookNest.
+                All rights reserved.
+
+            </div>
+
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =========================
+         CATEGORY CAROUSEL
+    ========================== -->
+
+    <script>
+
+        const categoriesTrack =
+            document.getElementById("categoriesTrack");
+
+        const categoriesPrev =
+            document.getElementById("categoriesPrev");
+
+        const categoriesNext =
+            document.getElementById("categoriesNext");
+
+        const categoriesDots =
+            document.getElementById("categoriesDots");
+
+        if (
+            categoriesTrack &&
+            categoriesPrev &&
+            categoriesNext &&
+            categoriesDots
+        ) {
+
+            const originalCards =
+                Array.from(
+                    categoriesTrack.children
+                );
+
+            let currentIndex = 0;
+            let cardsVisible = 3;
+
+            function getCardsVisible() {
+
+                if (window.innerWidth <= 600) {
+                    return 1;
+                }
+
+                if (window.innerWidth <= 950) {
+                    return 2;
+                }
+
+                return 3;
+            }
+
+            function setupCarousel() {
+
+                cardsVisible = getCardsVisible();
+
+                categoriesTrack.innerHTML = "";
+
+                originalCards.forEach(card => {
+                    categoriesTrack.appendChild(
+                        card.cloneNode(true)
+                    );
+                });
+
+                originalCards.slice(0, cardsVisible).forEach(card => {
+                    categoriesTrack.appendChild(
+                        card.cloneNode(true)
+                    );
+                });
+
+                currentIndex = 0;
+
+                renderDots();
+                updateCarousel(false);
+            }
+
+            function getStepSize() {
+
+                const card =
+                    categoriesTrack.children[0];
+
+                if (!card) {
+                    return 0;
+                }
+
+                const gap =
+                    parseFloat(
+                        getComputedStyle(
+                            categoriesTrack
+                        ).gap
+                    ) || 0;
+
+                return card.getBoundingClientRect().width + gap;
+            }
+
+            function updateCarousel(animate = true) {
+
+                categoriesTrack.style.transition =
+                    animate
+                        ? "transform 0.55s ease"
+                        : "none";
+
+                categoriesTrack.style.transform =
+                    `translateX(-${
+                        currentIndex * getStepSize()
+                    }px)`;
+
+                updateDots();
+            }
+
+            function renderDots() {
+
+                categoriesDots.innerHTML = "";
+
+                originalCards.forEach((_, index) => {
+
+                    const dot =
+                        document.createElement("button");
+
+                    dot.type = "button";
+                    dot.className = "carousel-dot";
+                    dot.setAttribute(
+                        "aria-label",
+                        `Go to category ${index + 1}`
+                    );
+
+                    dot.addEventListener(
+                        "click",
+                        () => {
+                            currentIndex = index;
+                            updateCarousel();
+                        }
+                    );
+
+                    categoriesDots.appendChild(dot);
+                });
+
+                updateDots();
+            }
+
+            function updateDots() {
+
+                const dots =
+                    categoriesDots.querySelectorAll(
+                        ".carousel-dot"
+                    );
+
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle(
+                        "active",
+                        index === currentIndex % originalCards.length
+                    );
+                });
+            }
+
+            categoriesNext.addEventListener(
+                "click",
+                () => {
+                    currentIndex += 1;
+                    updateCarousel();
+
+                    if (
+                        currentIndex >=
+                        originalCards.length
+                    ) {
+                        setTimeout(() => {
+                            currentIndex = 0;
+                            updateCarousel(false);
+                        }, 560);
+                    }
+                }
+            );
+
+            categoriesPrev.addEventListener(
+                "click",
+                () => {
+                    if (currentIndex <= 0) {
+                        currentIndex =
+                            originalCards.length;
+                        updateCarousel(false);
+                    }
+
+                    currentIndex -= 1;
+                    updateCarousel();
+                }
+            );
+
+            window.addEventListener(
+                "resize",
+                setupCarousel
+            );
+
+            setupCarousel();
+
+        }
+
+    </script>
+
+
+    <!-- =========================
+         AUTHENTICATION
+    ========================== -->
+
+    <script>
+
+        /*
+         * Check if the visitor already
+         * has a valid authentication token.
+         */
+
+        async function checkAuthentication() {
+
+
+            /*
+             * Check localStorage first.
+             *
+             * This is where the token is stored
+             * when "Remember me" is selected.
+             */
+
+            const token =
+                localStorage.getItem(
+                    "access_token"
+                )
+                ||
+                sessionStorage.getItem(
+                    "access_token"
+                );
+
+
+            /*
+             * No token means the visitor
+             * is currently logged out.
+             */
+
+            if (!token) {
+
+                return;
+
+            }
+
+
+            try {
+
+
+                /*
+                 * Send the JWT to our FastAPI
+                 * authentication endpoint.
+                 */
+
+                const response = await fetch(
+                    "/api/auth/me",
+                    {
+                        headers: {
+
+                            "Authorization":
+                                `Bearer ${token}`
+
+                        }
+                    }
+                );
+
+
+                /*
+                 * If the backend rejects
+                 * the token, remove it.
+                 */
+
+                if (!response.ok) {
+
+
+                    localStorage.removeItem(
+                        "access_token"
+                    );
+
+                    sessionStorage.removeItem(
+                        "access_token"
+                    );
+
+
+                    return;
+
+                }
+
+
+                /*
+                 * Convert the backend response
+                 * into a JavaScript object.
+                 */
+
+                const user =
+                    await response.json();
+
+
+                /*
+                 * Find the navbar authentication area.
+                 */
+
+                const navAuth =
+                    document.getElementById(
+                        "navAuth"
+                    );
+
+
+                /*
+                 * Replace Login/Register with
+                 * the authenticated user's controls.
+                 */
+
+                navAuth.innerHTML = `
+
+                    <a
+                        href="/account.html"
+                        class="btn btn-outline"
+                    >
+                        ${user.username}
+                    </a>
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        onclick="logout()"
+                    >
+                        Logout
+                    </button>
+
+                `;
+
+
+            } catch (error) {
+
+
+                /*
+                 * If the API cannot be reached,
+                 * keep the landing page working.
+                 */
+
+                console.error(
+                    "Authentication check failed:",
+                    error
+                );
+
+            }
+
+        }
+
+
+
+        /*
+         * Log the current user out.
+         */
+
+        function logout() {
+
+
+            /*
+             * Remove the token from localStorage.
+             */
+
+            localStorage.removeItem(
+                "access_token"
+            );
+
+
+            /*
+             * Remove the token from sessionStorage.
+             */
+
+            sessionStorage.removeItem(
+                "access_token"
+            );
+
+
+            /*
+             * Return the visitor to
+             * the BookNest landing page.
+             */
+
+            window.location.href = "/";
+
+        }
+
+
+
+        /*
+         * Start the authentication check
+         * when the page loads.
+         */
+
+        checkAuthentication();
+
+    </script>
+
+
+</body>
+
+</html>

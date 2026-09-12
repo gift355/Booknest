@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Account - BookNest</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        nav {
+            width: 100%;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 15px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2f8f68;
+            text-decoration: none;
+            letter-spacing: -0.4px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .btn {
+            text-decoration: none;
+            border: none;
+            border-radius: 999px;
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                opacity 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: white;
+            color: #2f8f68;
+            border: 1px solid #2f8f68;
+        }
+
+        .btn-outline:hover {
+            box-shadow: 0 5px 14px rgba(47, 143, 104, 0.12);
+        }
+
+        .btn-primary {
+            background: #2f8f68;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 16px rgba(47, 143, 104, 0.20);
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.18);
+        }
+
+        /* =========================
+           PAGE
+        ========================= */
+
+        .page {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 42px 20px 60px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .page-header h1 {
+            font-size: 34px;
+            line-height: 1.2;
+            margin-bottom: 7px;
+            letter-spacing: -0.8px;
+        }
+
+        .page-header p {
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+        /* =========================
+           ACCOUNT CARD
+        ========================= */
+
+        .account-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            padding: 26px 30px;
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.05);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .profile-icon {
+            width: 66px;
+            height: 66px;
+            min-width: 66px;
+            border-radius: 50%;
+            background: #dcfce7;
+            color: #2f8f68;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 29px;
+        }
+
+        .profile-heading {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .profile-name {
+            font-size: 23px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-email {
+            color: #6b7280;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-status {
+            color: #16a34a;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* =========================
+           ACCOUNT INFORMATION
+        ========================= */
+
+        .account-info {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 0.7fr;
+            gap: 14px;
+            margin-top: 22px;
+        }
+
+        .info-group {
+            min-width: 0;
+        }
+
+        .info-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #6b7280;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .info-value {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 11px 13px;
+            font-size: 14px;
+            min-height: 42px;
+            display: flex;
+            align-items: center;
+            overflow-wrap: anywhere;
+        }
+
+        /* =========================
+           ACCOUNT ACTIONS
+        ========================= */
+
+        .account-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 22px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            flex-wrap: wrap;
+        }
+
+        /* =========================
+           LOADING / ERROR
+        ========================= */
+
+        .loading {
+            text-align: center;
+            color: #6b7280;
+            padding: 25px;
+        }
+
+        .error {
+            text-align: center;
+            color: #dc2626;
+            padding: 25px;
+        }
+
+        /* =========================
+           MY READING ACTIVITY
+        ========================= */
+
+        .reading-activity {
+            max-width: 800px;
+            margin: 22px auto 0;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            padding: 26px 30px;
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.05);
+        }
+
+        .reading-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 5px;
+        }
+
+        .reading-activity h2 {
+            font-size: 21px;
+            line-height: 1.3;
+        }
+
+        .reading-count {
+            color: #6b7280;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .reading-activity > p {
+            color: #6b7280;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* =========================
+           EMPTY STATE
+        ========================= */
+
+        .activity-empty {
+            margin-top: 18px;
+            padding: 23px 18px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 13px;
+            text-align: center;
+        }
+
+        .activity-empty-icon {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .activity-empty strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .activity-empty p {
+            color: #6b7280;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* =========================
+           READING ACTIVITY LIST
+        ========================= */
+
+        .activity-list {
+            margin-top: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* =========================
+           READING ACTIVITY CARD
+        ========================= */
+
+        .activity-card {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 13px;
+            padding: 15px 17px;
+            transition:
+                box-shadow 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        .activity-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .activity-book-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #183b2b;
+            line-height: 1.4;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .activity-status {
+            background: #dcfce7;
+            color: #2f8f68;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* =========================
+           PROGRESS
+        ========================= */
+
+        .activity-progress-area {
+            margin-top: 11px;
+        }
+
+        .activity-progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 7px;
+            background: #e5e7eb;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #2f8f68;
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+
+        /* =========================
+           VIEW BOOK
+        ========================= */
+
+        .activity-button {
+            display: inline-block;
+            margin-top: 9px;
+            text-decoration: none;
+            color: #2f8f68;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .activity-button:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .page {
+                padding: 35px 15px 45px;
+            }
+
+            .page-header {
+                margin-bottom: 22px;
+            }
+
+            .page-header h1 {
+                font-size: 29px;
+            }
+
+            .account-card {
+                padding: 22px 18px;
+                border-radius: 17px;
+            }
+
+            .profile-header {
+                align-items: flex-start;
+                gap: 13px;
+            }
+
+            .profile-icon {
+                width: 56px;
+                height: 56px;
+                min-width: 56px;
+                font-size: 25px;
+            }
+
+            .profile-name {
+                font-size: 20px;
+            }
+
+            .profile-email {
+                font-size: 13px;
+            }
+
+            .profile-status {
+                display: none;
+            }
+
+            .account-info {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                margin-top: 18px;
+            }
+
+            .info-value {
+                padding: 10px 12px;
+            }
+
+            .account-actions {
+                justify-content: stretch;
+                margin-top: 18px;
+                padding-top: 17px;
+            }
+
+            .account-actions .btn {
+                flex: 1;
+                text-align: center;
+            }
+
+            .reading-activity {
+                margin-top: 17px;
+                padding: 21px 17px;
+                border-radius: 17px;
+            }
+
+            .reading-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 3px;
+            }
+
+            .activity-card {
+                padding: 14px;
+            }
+        }
+
+        @media (max-width: 450px) {
+
+            nav {
+                padding: 13px 16px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .nav-links {
+                gap: 5px;
+            }
+
+            .nav-links .btn {
+                padding: 8px 11px;
+                font-size: 12px;
+            }
+
+            .page {
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+
+            .page-header h1 {
+                font-size: 26px;
+            }
+
+            .page-header p {
+                font-size: 14px;
+            }
+
+            .profile-header {
+                gap: 11px;
+            }
+
+            .profile-name {
+                font-size: 18px;
+            }
+
+            .account-actions {
+                flex-direction: column;
+            }
+
+            .account-actions .btn {
+                width: 100%;
+            }
+
+            .activity-card-top {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .activity-status {
+                align-self: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+
+        <a href="/" class="logo">
+            📖 BookNest
+        </a>
+
+        <div class="nav-links">
+
+            <a
+                href="/"
+                class="btn btn-outline"
+            >
+                Home
+            </a>
+
+            <a
+                href="/library.html"
+                class="btn btn-primary"
+            >
+                Library
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <main class="page">
+
+        <div class="page-header">
+
+            <h1>
+                My Account
+            </h1>
+
+            <p>
+                Manage and view your BookNest account.
+            </p>
+
+        </div>
+
+
+        <section
+            class="account-card"
+            id="accountCard"
+        >
+
+            <div class="loading">
+                Loading your account...
+            </div>
+
+        </section>
+
+
+        <section class="reading-activity">
+
+            <div class="reading-heading">
+
+                <h2>
+                    📚 My Reading Activity
+                </h2>
+
+            </div>
+
+            <p>
+                Keep track of your reading journey on BookNest.
+            </p>
+
+
+            <div
+                id="activityContainer"
+                class="activity-empty"
+            >
+
+                <div class="activity-empty-icon">
+                    📖
+                </div>
+
+                <strong>
+                    Loading your reading activity...
+                </strong>
+
+                <p>
+                    Please wait while we retrieve your reading activity.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+
+        /* =========================
+           GET TOKEN
+        ========================= */
+
+        function getToken() {
+
+            return (
+                localStorage.getItem("access_token") ||
+                sessionStorage.getItem("access_token")
+            );
+
+        }
+
+
+        /* =========================
+           LOGOUT
+        ========================= */
+
+        function logout() {
+
+            localStorage.removeItem("access_token");
+            sessionStorage.removeItem("access_token");
+
+            window.location.href = "/";
+
+        }
+
+
+        /* =========================
+           LOAD ACCOUNT
+        ========================= */
+
+        async function loadAccount() {
+
+            const token = getToken();
+
+            const accountCard =
+                document.getElementById("accountCard");
+
+
+            if (!token) {
+
+                accountCard.innerHTML = `
+                    <div class="error">
+                        You are not logged in.
+                        <br><br>
+
+                        <a
+                            href="/login.html"
+                            class="btn btn-primary"
+                        >
+                            Login
+                        </a>
+                    </div>
+                `;
+
+                loadReadingActivity();
+
+                return;
+            }
+
+
+            try {
+
+                const response = await fetch(
+                    "/api/auth/me",
+                    {
+                        method: "GET",
+
+                        headers: {
+                            "Authorization":
+                                `Bearer ${token}`
+                        }
+                    }
+                );
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Unable to load account information."
+                    );
+
+                }
+
+
+                const user =
+                    await response.json();
+
+
+                accountCard.innerHTML = `
+
+                    <div class="profile-header">
+
+                        <div class="profile-icon">
+                            👤
+                        </div>
+
+                        <div class="profile-heading">
+
+                            <div class="profile-name">
+                                ${escapeHtml(user.username)}
+                            </div>
+
+                            <div class="profile-email">
+                                ${escapeHtml(user.email)}
+                            </div>
+
+                        </div>
+
+                        <div class="profile-status">
+                            ● Account Active
+                        </div>
+
+                    </div>
+
+
+                    <div class="account-info">
+
+                        <div class="info-group">
+
+                            <span class="info-label">
+                                Username
+                            </span>
+
+                            <div class="info-value">
+                                ${escapeHtml(user.username)}
+                            </div>
+
+                        </div>
+
+
+                        <div class="info-group">
+
+                            <span class="info-label">
+                                Email
+                            </span>
+
+                            <div class="info-value">
+                                ${escapeHtml(user.email)}
+                            </div>
+
+                        </div>
+
+
+                        <div class="info-group">
+
+                            <span class="info-label">
+                                Account ID
+                            </span>
+
+                            <div class="info-value">
+                                ${user.id}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="account-actions">
+
+                        <a
+                            href="/library.html"
+                            class="btn btn-primary"
+                        >
+                            Browse Library
+                        </a>
+
+                        <button
+                            type="button"
+                            class="btn btn-danger"
+                            onclick="logout()"
+                        >
+                            Logout
+                        </button>
+
+                    </div>
+
+                `;
+
+            } catch (error) {
+
+                accountCard.innerHTML = `
+                    <div class="error">
+                        ${escapeHtml(error.message)}
+                        <br><br>
+
+                        <button
+                            type="button"
+                            class="btn btn-primary"
+                            onclick="logout()"
+                        >
+                            Return to Login
+                        </button>
+                    </div>
+                `;
+
+            }
+
+
+            loadReadingActivity();
+
+        }
+
+
+        /* =========================
+           LOAD READING ACTIVITY
+        ========================= */
+
+        async function loadReadingActivity() {
+
+            const token = getToken();
+
+            const activityContainer =
+                document.getElementById(
+                    "activityContainer"
+                );
+
+
+            if (!token) {
+
+                activityContainer.innerHTML = `
+
+                    <div class="activity-empty-icon">
+                        🔐
+                    </div>
+
+                    <strong>
+                        Login to view your reading activity.
+                    </strong>
+
+                    <p>
+                        Start reading books to build your reading journey.
+                    </p>
+
+                    <br>
+
+                    <a
+                        href="/login.html"
+                        class="btn btn-primary"
+                    >
+                        Login
+                    </a>
+
+                `;
+
+                return;
+            }
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/api/books/my-reading",
+                        {
+                            method: "GET",
+
+                            headers: {
+                                "Authorization":
+                                    `Bearer ${token}`
+                            }
+                        }
+                    );
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Unable to load reading activity."
+                    );
+
+                }
+
+
+                const activities =
+                    await response.json();
+
+
+                if (
+                    !activities ||
+                    activities.length === 0
+                ) {
+
+                    activityContainer.innerHTML = `
+
+                        <div class="activity-empty-icon">
+                            📖
+                        </div>
+
+                        <strong>
+                            Your reading activity will appear here.
+                        </strong>
+
+                        <p>
+                            Start exploring the BookNest library
+                            to begin your reading journey.
+                        </p>
+
+                    `;
+
+                    return;
+                }
+
+
+                await displayReadingActivity(
+                    activities
+                );
+
+
+            } catch (error) {
+
+                console.error(error);
+
+
+                activityContainer.innerHTML = `
+
+                    <div class="activity-empty-icon">
+                        ⚠️
+                    </div>
+
+                    <strong>
+                        Unable to load reading activity.
+                    </strong>
+
+                    <p>
+                        ${escapeHtml(error.message)}
+                    </p>
+
+                `;
+
+            }
+
+        }
+
+
+        /* =========================
+           DISPLAY READING ACTIVITY
+        ========================= */
+
+        async function displayReadingActivity(
+            activities
+        ) {
+
+            const activityContainer =
+                document.getElementById(
+                    "activityContainer"
+                );
+
+
+            const bookResults =
+                await Promise.all(
+                    activities.map(
+                        async (activity) => {
+
+                            try {
+
+                                const response =
+                                    await fetch(
+                                        `/api/books/${activity.book_id}`
+                                    );
+
+
+                                if (!response.ok) {
+                                    return null;
+                                }
+
+
+                                const book =
+                                    await response.json();
+
+
+                                return {
+                                    activity,
+                                    book
+                                };
+
+                            } catch (error) {
+
+                                console.error(error);
+
+                                return null;
+
+                            }
+
+                        }
+                    )
+                );
+
+
+            const validResults =
+                bookResults.filter(
+                    item => item !== null
+                );
+
+
+            if (validResults.length === 0) {
+
+                activityContainer.innerHTML = `
+
+                    <div class="activity-empty-icon">
+                        📖
+                    </div>
+
+                    <strong>
+                        Your reading activity will appear here.
+                    </strong>
+
+                    <p>
+                        Start exploring the BookNest library
+                        to begin your reading journey.
+                    </p>
+
+                `;
+
+                return;
+            }
+
+
+            activityContainer.className =
+                "activity-list";
+
+
+            activityContainer.innerHTML =
+                validResults.map(
+                    ({ activity, book }) => {
+
+                        const progress =
+                            Math.max(
+                                0,
+                                Math.min(
+                                    100,
+                                    Number(
+                                        activity.progress
+                                    ) || 0
+                                )
+                            );
+
+
+                        const status =
+                            activity.status === "finished"
+                                ? "Finished"
+                                : "Reading";
+
+
+                        return `
+
+                            <div class="activity-card">
+
+                                <div class="activity-card-top">
+
+                                    <div class="activity-book-title">
+                                        ${escapeHtml(
+                                            book.title
+                                        )}
+                                    </div>
+
+                                    <div class="activity-status">
+                                        ${status}
+                                    </div>
+
+                                </div>
+
+
+                                <div class="activity-progress-area">
+
+                                    <div class="activity-progress-label">
+
+                                        <span>
+                                            Reading Progress
+                                        </span>
+
+                                        <span>
+                                            ${progress}%
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="progress-bar">
+
+                                        <div
+                                            class="progress-fill"
+                                            style="width: ${progress}%"
+                                        ></div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <a
+                                    href="/book.html?id=${book.id}"
+                                    class="activity-button"
+                                >
+                                    View Book →
+                                </a>
+
+                            </div>
+
+                        `;
+
+                    }
+                ).join("");
+
+        }
+
+
+        /* =========================
+           HTML SECURITY
+        ========================= */
+
+        function escapeHtml(value) {
+
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+
+        }
+
+
+        /* =========================
+           START
+        ========================= */
+
+        loadAccount();
+
+    </script>
+
+</body>
+</html>

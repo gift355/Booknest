@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+booknest.db
+backend/data/*.db
