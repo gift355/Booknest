@@ -32,7 +32,7 @@ Activate it, then from the project root:
 ```bash
 pip install -r requirements.txt
 cd booknest_fastapi_project
-uvicorn app.main:app --reload
+uvicorn backend.main:app --reload
 ```
 
 API: http://127.0.0.1:8000  
